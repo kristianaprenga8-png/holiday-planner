@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Holiday Gift Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#" aria-label="Holiday Gift Planner home">
+      <span class="brand-mark">G</span>
+      <span>Giftly</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <button class="nav-item active" data-view="dashboard"><span>⌂</span>Overview</button>
+      <button class="nav-item" data-view="people"><span>♙</span>People</button>
+      <button class="nav-item" data-view="gifts"><span>◇</span>Gifts</button>
+      <button class="nav-item" data-view="wishlist"><span>♡</span>Wish lists</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <button class="nav-item" id="settingsButton"><span>⚙</span>Settings</button>
+      <div class="profile">
+        <div class="avatar">KP</div>
+        <div><strong>Kristiana Prenga</strong><small>Personal account</small></div>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="holiday-garland" aria-hidden="true">
+      <span>✦</span><i></i><span>●</span><i></i><span>✦</span><i></i><span>●</span><i></i><span>✦</span>
+    </div>
+    <header class="topbar">
+      <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+      <div>
+        <p class="eyebrow">HOLIDAY PLANNING</p>
+        <h1 id="pageTitle">Good morning, Kristiana <span class="holiday-sparkle">✦</span></h1>
+      </div>
+      <button class="primary" id="addPersonButton"><span>＋</span> Add person</button>
+    </header>
+
+    <section id="dashboardView" class="view active">
+      <section class="holiday-banner">
+        <div class="holiday-banner-copy">
+          <p>THE SEASON OF GIVING</p>
+          <h2>A little planning.<br>A lot of magic.</h2>
+          <span>Keep every thoughtful detail wrapped up in one place.</span>
+        </div>
+        <div class="holiday-banner-art" aria-hidden="true">
+          <div class="snowflake snowflake-one">✦</div>
+          <div class="snowflake snowflake-two">✦</div>
+          <div class="gift-illustration">
+            <div class="gift-lid"></div>
+            <div class="gift-box"><i></i><b></b></div>
+            <div class="gift-bow">⌒</div>
+          </div>
+        </div>
+      </section>
+      <div class="summary-grid">
+        <article class="summary-card">
+          <div class="summary-icon coral">◇</div>
+          <div><span>Total budget</span><strong id="totalBudget">$0</strong><small id="budgetStatus">Across 0 people</small></div>
+        </article>
+        <article class="summary-card">
+          <div class="summary-icon gold">♙</div>
+          <div><span>People</span><strong id="peopleCount">0</strong><small>On your gift list</small></div>
+        </article>
+        <article class="summary-card">
+          <div class="summary-icon sage">✓</div>
+          <div><span>Gifts planned</span><strong id="giftsCount">0</strong><small id="giftsDone">0 purchased</small></div>
+        </article>
+        <article class="summary-card">
+          <div class="summary-icon blue">♡</div>
+          <div><span>Wish list items</span><strong id="wishCount">0</strong><small>Ideas saved</small></div>
+        </article>
+      </div>
+
+      <div class="dashboard-grid">
+        <section class="panel budget-panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">BUDGET</p><h2>Your holiday budget</h2></div>
+            <button class="text-button" id="editBudgetButton">Edit budget</button>
+          </div>
+          <div class="budget-ring-wrap">
+            <div class="budget-ring" id="budgetRing"><div><strong id="spentAmount">$0</strong><span>spent</span></div></div>
+            <div class="budget-legend">
+              <div><i class="dot spent"></i><span>Spent</span><strong id="spentLegend">$0</strong></div>
+              <div><i class="dot remaining"></i><span>Remaining</span><strong id="remainingLegend">$0</strong></div>
+              <div class="budget-total"><span>Total budget</span><strong id="budgetLegend">$0</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel people-panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">PEOPLE</p><h2>Gift progress</h2></div>
+            <button class="text-button" data-go="people">View all</button>
+          </div>
+          <div id="peopleProgress" class="people-progress"></div>
+        </section>
+      </div>
+
+      <section class="panel recent-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">RECENT</p><h2>Recent gifts</h2></div>
+          <button class="text-button" data-go="gifts">View all</button>
+        </div>
+        <div id="recentGifts" class="gift-table"></div>
+      </section>
+    </section>
+
+    <section id="peopleView" class="view">
+      <div class="section-heading">
+        <div><p class="eyebrow">YOUR CIRCLE</p><h2>People</h2></div>
+        <button class="primary" id="addPersonButton2">＋ Add person</button>
+      </div>
+      <div id="peopleGrid" class="people-grid"></div>
+    </section>
+
+    <section id="giftsView" class="view">
+      <div class="section-heading">
+        <div><p class="eyebrow">GIFT IDEAS</p><h2>Gifts</h2></div>
+        <button class="primary" id="addGiftButton">＋ Add gift</button>
+      </div>
+      <div id="giftsGrid" class="gift-grid"></div>
+    </section>
+
+    <section id="wishlistView" class="view">
+      <div class="section-heading">
+        <div><p class="eyebrow">IDEA BANK</p><h2>Wish lists</h2></div>
+        <button class="primary" id="addWishButton">＋ Add wish</button>
+      </div>
+      <div id="wishGrid" class="wish-grid"></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <h2 id="modalTitle">Add person</h2>
+      <form id="modalForm"></form>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
